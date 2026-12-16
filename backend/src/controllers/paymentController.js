@@ -2,7 +2,8 @@ const crypto = require('crypto');
 const Order = require('../models/Order');
 
 const isRealRazorpay = () => !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
-
+console.log("Razorpay Key ID loaded:", !!process.env.RAZORPAY_KEY_ID);
+console.log("Razorpay Secret loaded:", !!process.env.RAZORPAY_KEY_SECRET);
 exports.createRazorpayOrder = async (req, res) => {
   const { amount, receipt } = req.body || {};
   if (!amount || amount < 1) return res.status(400).json({ error: 'amount is required' });
