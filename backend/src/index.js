@@ -60,5 +60,14 @@ app.use((err, _req, res, _next) => {
 
 const PORT = process.env.PORT || 5050;
 
-app.listen(PORT, () => console.log(`AgroConnect API listening on http://localhost:${PORT}`));
-connectDB();
+if (require.main === module) {
+  connectDB();
+
+  app.listen(PORT, () => {
+    console.log(
+      `AgroConnect API listening on http://localhost:${PORT}`
+    );
+  });
+}
+
+module.exports = app;
